@@ -1,0 +1,17 @@
+# Transcribed from a screenshot of my PowerShell window (2026-12-12 ~03:50 UTC), old stress.exe build
+# (before the progress-dots change). Command: .\build\stress.exe --iters 50000 --seeds 2
+stress: threads=4 iters/thread=50000 seeds=2
+coarse                     PASS
+striped(S=1)               PASS
+striped(S=16)              PASS
+striped(S=256)             PASS
+rw(S=64)                   PASS
+spin(S=64)                 PASS
+spin_packed(S=64)          PASS
+spin_global(S=64)          PASS
+negative control: deliberately broken counter (must be detected)
+  (expected) broken variant caught: size()=18446744073709545225, nodes walked=25, net=25
+buggy_count (negative)     DETECTED (good)
+RESULT: ALL PASSED
+# Earlier attempt with defaults (200000 iters, 5 seeds) piped to Tee-Object showed only the first line
+# after ~11 minutes and was stopped with Ctrl+C (data\env\stress.txt).

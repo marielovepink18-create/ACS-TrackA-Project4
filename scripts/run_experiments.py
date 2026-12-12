@@ -14,6 +14,7 @@ Stages:
   counter      per-stripe counts vs one shared atomic size counter (spin vs spin_global)
   fs_counters  false_sharing.exe: packed vs padded vs shared counters
   pinning      thread placement: spread vs compact vs none (SMT siblings vs separate cores)
+  rwinit       reader-writer locks used cold vs warmed up first (rw vs rw_warm), insert-only, 4 and 8 threads
 """
 import argparse
 import csv
@@ -28,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXE = ".exe" if os.name == "nt" else ""
 BENCH = os.path.join(ROOT, "build", "bench" + EXE)
 FS = os.path.join(ROOT, "build", "false_sharing" + EXE)
-ALL = ["scaling", "stripes", "fs_table", "counter", "fs_counters", "pinning"]
+ALL = ["scaling", "stripes", "fs_table", "counter", "fs_counters", "pinning", "rwinit"]
 
 
 def bench_points(stage, a):
@@ -54,6 +55,11 @@ def bench_points(stage, a):
             for wl in ["insert", "erase_heavy", "mixed"]:
                 for t in [1, 2, 4]:
                     pts.append(dict(impl=impl, workload=wl, threads=t, keys=100000, stripes=256, pin="spread"))
+    elif stage == "rwinit":
+        for impl in ["rw", "rw_warm", "striped"]:
+            for t in [4, 8]:
+                for k in [10000, 100000]:
+                    pts.append(dict(impl=impl, workload="insert", threads=t, keys=k, stripes=256, pin="spread"))
     elif stage == "pinning":
         for impl in ["coarse", "striped"]:
             for t in [2, 4]:

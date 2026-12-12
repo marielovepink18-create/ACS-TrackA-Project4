@@ -204,12 +204,21 @@ int main(int argc, char** argv) {
         std::string n = "striped(S=" + std::to_string(S) + ")";
         suite<StripedMutexHT>(n.c_str(), [&] { return std::make_unique<StripedMutexHT>(NB, S); }, T, iters, seeds);
     }
-    suite<StripedRWHT>("rw(S=64)", [&] { return std::make_unique<StripedRWHT>(NB, 64); }, T, iters, seeds);
+    suite<StripedRWHT>("rw(S=64, warmed)", [&] {
+        auto p = std::make_unique<StripedRWHT>(NB, 64);
+        p->warm_locks();
+        return p;
+    }, T, iters, seeds);
     suite<StripedSpinHT>("spin(S=64)", [&] { return std::make_unique<StripedSpinHT>(NB, 64); }, T, iters, seeds);
     suite<StripedSpinPackedHT>("spin_packed(S=64)", [&] { return std::make_unique<StripedSpinPackedHT>(NB, 64); }, T,
                                iters, seeds);
     suite<StripedSpinGlobalCountHT>("spin_global(S=64)",
                                     [&] { return std::make_unique<StripedSpinGlobalCountHT>(NB, 64); }, T, iters, seeds);
+
+    // Cold reader-writer locks: threads hit never-used std::shared_mutex objects at the same moment. Correct on
+    // Linux; on MinGW (winpthreads) this lost inserts in the benchmark. Run last because if the lock really is
+    // broken here, the corrupted chains can also make this test crash or hang (then press Ctrl+C).
+    suite<StripedRWHT>("rw(S=64, cold locks)", [&] { return std::make_unique<StripedRWHT>(NB, 64); }, T, iters, seeds);
 
     if (std::getenv("A4_SKIP_BUGGY") == nullptr) {
         std::printf("negative control: deliberately broken counter (must be detected)\n");

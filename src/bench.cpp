@@ -233,6 +233,13 @@ int main(int argc, char** argv) {
     } else if (o.impl == "rw") {
         sbytes = StripedRWHT::stripe_bytes();
         R = run<StripedRWHT>(o, [&] { return std::make_unique<StripedRWHT>(nb, o.stripes); });
+    } else if (o.impl == "rw_warm") {  // rw, but every stripe lock is used once by one thread before the run
+        sbytes = StripedRWHT::stripe_bytes();
+        R = run<StripedRWHT>(o, [&] {
+            auto p = std::make_unique<StripedRWHT>(nb, o.stripes);
+            p->warm_locks();
+            return p;
+        });
     } else if (o.impl == "spin") {
         sbytes = StripedSpinHT::stripe_bytes();
         R = run<StripedSpinHT>(o, [&] { return std::make_unique<StripedSpinHT>(nb, o.stripes); });
@@ -244,7 +251,7 @@ int main(int argc, char** argv) {
         R = run<StripedSpinGlobalCountHT>(o,
                                           [&] { return std::make_unique<StripedSpinGlobalCountHT>(nb, o.stripes); });
     } else {
-        std::fprintf(stderr, "unknown impl %s (coarse|striped|rw|spin|spin_packed|spin_global)\n", o.impl.c_str());
+        std::fprintf(stderr, "unknown impl %s (coarse|striped|rw|rw_warm|spin|spin_packed|spin_global)\n", o.impl.c_str());
         return 2;
     }
     double tpn = tsc_per_ns();

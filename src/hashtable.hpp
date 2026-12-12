@@ -210,6 +210,16 @@ public:
         for (auto& h : b_) chain_free(h);
     }
     std::size_t num_stripes() const { return smask_ + 1; }
+    // Lock and unlock every stripe once from ONE thread before other threads start. Needed on MinGW: libstdc++'s
+    // std::shared_mutex there wraps a winpthreads pthread_rwlock_t created with PTHREAD_RWLOCK_INITIALIZER, which is
+    // only really initialized on first use. Our measurements showed lost inserts when many threads hit brand-new
+    // reader-writer locks at the same moment (see REPORT, negative results); warming the locks first avoids that.
+    void warm_locks() {
+        for (std::size_t i = 0; i <= smask_; ++i) {
+            s_[i].lock.lock();
+            s_[i].lock.unlock();
+        }
+    }
     static constexpr std::size_t stripe_bytes() { return sizeof(Stripe); }
 
     bool insert(uint64_t k, const Value& v) {
