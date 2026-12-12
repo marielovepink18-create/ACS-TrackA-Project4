@@ -96,11 +96,22 @@ def load_done(path, keyf):
     return done
 
 
-def run_cmd(cmd, dry):
+TIMEOUT_LOG = None
+
+
+def run_cmd(cmd, dry, timeout=60):
     if dry:
         print(" ".join(cmd))
         return None
-    p = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        # A run that never finishes is a result too (e.g. a deadlock); record it and move on.
+        print(f"  !! TIMEOUT after {timeout} s (killed): {' '.join(cmd[1:])}", file=sys.stderr)
+        if TIMEOUT_LOG:
+            with open(TIMEOUT_LOG, "a") as f:
+                f.write(time.strftime("%Y-%m-%dT%H:%M:%S") + "," + " ".join(cmd[1:]) + "\n")
+        return None
     if p.returncode != 0:
         print(f"  !! exit {p.returncode}: {p.stderr.strip()[:300]}", file=sys.stderr)
     return p.stdout.strip()
@@ -137,6 +148,8 @@ def main():
     fs_csv = os.path.join(a.out_dir, "false_sharing.csv")
     ensure_header(bench_csv, BENCH, a.dry_run)
     ensure_header(fs_csv, FS, a.dry_run)
+    global TIMEOUT_LOG
+    TIMEOUT_LOG = os.path.join(a.out_dir, "timeouts.txt")
     done_b = load_done(bench_csv, key_bench)
     done_f = load_done(fs_csv, key_fs)
 
@@ -175,7 +188,7 @@ def main():
             cmd = [FS, "--layout", p["layout"], "--mode", p["mode"], "--threads", str(p["threads"]),
                    "--pin", p["pin"], "--rep", str(p["rep"]), "--iters", str(a.fs_iters)]
             out_csv = fs_csv
-        line = run_cmd(cmd, a.dry_run)
+        line = run_cmd(cmd, a.dry_run, timeout=max(60, 30 * a.seconds))
         if line:
             with open(out_csv, "a", newline="") as f:
                 f.write(line + "\n")
