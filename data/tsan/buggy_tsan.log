@@ -1,0 +1,333 @@
+# 2026-12-12T00:23:22+00:00 negative control, a race report is EXPECTED
+==================
+WARNING: ThreadSanitizer: data race (pid=2713)
+  Read of size 8 at 0x7ffe24aefe00 by thread T2 (mutexes: write M0):
+    #0 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:294 (tsan_buggy+0x15b8) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #1 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x15b8)
+    #2 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x15b8)
+    #3 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x15b8)
+    #4 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x15b8)
+    #5 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x15b8)
+    #6 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x15b8)
+    #7 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Previous write of size 8 at 0x7ffe24aefe00 by thread T1 (mutexes: write M1):
+    #0 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:295 (tsan_buggy+0x18e4) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #1 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x18e4)
+    #2 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x18e4)
+    #3 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x18e4)
+    #4 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x18e4)
+    #5 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x18e4)
+    #6 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x18e4)
+    #7 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Location is stack of main thread.
+
+  Location is global '<null>' at 0x000000000000 ([stack]+0x1de00)
+
+  Mutex M0 (0x727400000028) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (tsan_buggy+0x1a06) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (tsan_buggy+0x1a06)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (tsan_buggy+0x1a06)
+    #4 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:290 (tsan_buggy+0x1a06)
+    #5 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x1a06)
+    #6 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x1a06)
+    #7 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x1a06)
+    #8 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x1a06)
+    #9 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x1a06)
+    #10 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x1a06)
+    #11 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Mutex M1 (0x727400000758) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (tsan_buggy+0x1a06) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (tsan_buggy+0x1a06)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (tsan_buggy+0x1a06)
+    #4 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:290 (tsan_buggy+0x1a06)
+    #5 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x1a06)
+    #6 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x1a06)
+    #7 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x1a06)
+    #8 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x1a06)
+    #9 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x1a06)
+    #10 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x1a06)
+    #11 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Thread T2 (tid=2716, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+
+  Thread T1 (tid=2715, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+
+SUMMARY: ThreadSanitizer: data race tests/../src/hashtable.hpp:294 in a4::BuggyCountHT::insert(unsigned long, a4::Value const&)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2713)
+  Write of size 8 at 0x7ffe24aefe00 by thread T2 (mutexes: write M0):
+    #0 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:295 (tsan_buggy+0x15c8) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #1 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x15c8)
+    #2 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x15c8)
+    #3 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x15c8)
+    #4 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x15c8)
+    #5 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x15c8)
+    #6 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x15c8)
+    #7 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Previous write of size 8 at 0x7ffe24aefe00 by thread T1 (mutexes: write M1):
+    #0 a4::BuggyCountHT::erase(unsigned long) tests/../src/hashtable.hpp:312 (tsan_buggy+0x1952) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #1 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x1952)
+    #2 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x1952)
+    #3 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x1952)
+    #4 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x1952)
+    #5 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x1952)
+    #6 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x1952)
+    #7 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Location is stack of main thread.
+
+  Location is global '<null>' at 0x000000000000 ([stack]+0x1de00)
+
+  Mutex M0 (0x727400000028) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (tsan_buggy+0x1a06) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (tsan_buggy+0x1a06)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (tsan_buggy+0x1a06)
+    #4 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:290 (tsan_buggy+0x1a06)
+    #5 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x1a06)
+    #6 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x1a06)
+    #7 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x1a06)
+    #8 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x1a06)
+    #9 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x1a06)
+    #10 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x1a06)
+    #11 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Mutex M1 (0x727400000758) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (tsan_buggy+0x1a06) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (tsan_buggy+0x1a06)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (tsan_buggy+0x1a06)
+    #4 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:290 (tsan_buggy+0x1a06)
+    #5 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x1a06)
+    #6 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x1a06)
+    #7 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x1a06)
+    #8 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x1a06)
+    #9 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x1a06)
+    #10 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x1a06)
+    #11 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Thread T2 (tid=2716, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+
+  Thread T1 (tid=2715, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+
+SUMMARY: ThreadSanitizer: data race tests/../src/hashtable.hpp:295 in a4::BuggyCountHT::insert(unsigned long, a4::Value const&)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2713)
+  Write of size 8 at 0x7ffe24aefe00 by thread T1 (mutexes: write M0):
+    #0 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:295 (tsan_buggy+0x18e4) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #1 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x18e4)
+    #2 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x18e4)
+    #3 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x18e4)
+    #4 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x18e4)
+    #5 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x18e4)
+    #6 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x18e4)
+    #7 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Previous write of size 8 at 0x7ffe24aefe00 by thread T2 (mutexes: write M1):
+    #0 a4::BuggyCountHT::erase(unsigned long) tests/../src/hashtable.hpp:312 (tsan_buggy+0x1636) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #1 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x1636)
+    #2 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x1636)
+    #3 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x1636)
+    #4 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x1636)
+    #5 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x1636)
+    #6 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x1636)
+    #7 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Location is stack of main thread.
+
+  Location is global '<null>' at 0x000000000000 ([stack]+0x1de00)
+
+  Mutex M0 (0x727400000028) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (tsan_buggy+0x1a06) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (tsan_buggy+0x1a06)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (tsan_buggy+0x1a06)
+    #4 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:290 (tsan_buggy+0x1a06)
+    #5 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x1a06)
+    #6 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x1a06)
+    #7 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x1a06)
+    #8 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x1a06)
+    #9 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x1a06)
+    #10 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x1a06)
+    #11 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Mutex M1 (0x727400000280) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (tsan_buggy+0x1a06) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (tsan_buggy+0x1a06)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (tsan_buggy+0x1a06)
+    #4 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:290 (tsan_buggy+0x1a06)
+    #5 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x1a06)
+    #6 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x1a06)
+    #7 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x1a06)
+    #8 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x1a06)
+    #9 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x1a06)
+    #10 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x1a06)
+    #11 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Thread T1 (tid=2715, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+
+  Thread T2 (tid=2716, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+
+SUMMARY: ThreadSanitizer: data race tests/../src/hashtable.hpp:295 in a4::BuggyCountHT::insert(unsigned long, a4::Value const&)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2713)
+  Write of size 8 at 0x7ffe24aefe00 by thread T2 (mutexes: write M0):
+    #0 a4::BuggyCountHT::erase(unsigned long) tests/../src/hashtable.hpp:312 (tsan_buggy+0x1636) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #1 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x1636)
+    #2 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x1636)
+    #3 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x1636)
+    #4 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x1636)
+    #5 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x1636)
+    #6 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x1636)
+    #7 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Previous write of size 8 at 0x7ffe24aefe00 by thread T1 (mutexes: write M1):
+    #0 a4::BuggyCountHT::erase(unsigned long) tests/../src/hashtable.hpp:312 (tsan_buggy+0x1952) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #1 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x1952)
+    #2 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x1952)
+    #3 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x1952)
+    #4 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x1952)
+    #5 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x1952)
+    #6 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x1952)
+    #7 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Location is stack of main thread.
+
+  Location is global '<null>' at 0x000000000000 ([stack]+0x1de00)
+
+  Mutex M0 (0x7274000005c8) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (tsan_buggy+0x16ea) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (tsan_buggy+0x16ea)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (tsan_buggy+0x16ea)
+    #4 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:290 (tsan_buggy+0x16ea)
+    #5 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x16ea)
+    #6 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x16ea)
+    #7 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x16ea)
+    #8 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x16ea)
+    #9 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x16ea)
+    #10 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x16ea)
+    #11 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Mutex M1 (0x727400000938) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (tsan_buggy+0x1a06) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (tsan_buggy+0x1a06)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (tsan_buggy+0x1a06)
+    #4 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:290 (tsan_buggy+0x1a06)
+    #5 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x1a06)
+    #6 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x1a06)
+    #7 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x1a06)
+    #8 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x1a06)
+    #9 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x1a06)
+    #10 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x1a06)
+    #11 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Thread T2 (tid=2716, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+
+  Thread T1 (tid=2715, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+
+SUMMARY: ThreadSanitizer: data race tests/../src/hashtable.hpp:312 in a4::BuggyCountHT::erase(unsigned long)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2713)
+  Write of size 8 at 0x7ffe24aefe00 by thread T2 (mutexes: write M0):
+    #0 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:295 (tsan_buggy+0x15c8) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #1 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x15c8)
+    #2 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x15c8)
+    #3 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x15c8)
+    #4 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x15c8)
+    #5 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x15c8)
+    #6 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x15c8)
+    #7 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Previous write of size 8 at 0x7ffe24aefe00 by thread T1 (mutexes: write M1):
+    #0 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:295 (tsan_buggy+0x18e4) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #1 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x18e4)
+    #2 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x18e4)
+    #3 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x18e4)
+    #4 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x18e4)
+    #5 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x18e4)
+    #6 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x18e4)
+    #7 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Location is stack of main thread.
+
+  Location is global '<null>' at 0x000000000000 ([stack]+0x1de00)
+
+  Mutex M0 (0x727400000938) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (tsan_buggy+0x1a06) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (tsan_buggy+0x1a06)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (tsan_buggy+0x1a06)
+    #4 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:290 (tsan_buggy+0x1a06)
+    #5 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x1a06)
+    #6 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x1a06)
+    #7 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x1a06)
+    #8 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x1a06)
+    #9 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x1a06)
+    #10 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x1a06)
+    #11 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Mutex M1 (0x7274000002d0) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (tsan_buggy+0x1a06) (BuildId: 3e6ec6c8527dd6f901b9030d72107670066064fe)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (tsan_buggy+0x1a06)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (tsan_buggy+0x1a06)
+    #4 a4::BuggyCountHT::insert(unsigned long, a4::Value const&) tests/../src/hashtable.hpp:290 (tsan_buggy+0x1a06)
+    #5 operator() tests/tsan_buggy.cpp:6 (tsan_buggy+0x1a06)
+    #6 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (tsan_buggy+0x1a06)
+    #7 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (tsan_buggy+0x1a06)
+    #8 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (tsan_buggy+0x1a06)
+    #9 operator() /usr/include/c++/13/bits/std_thread.h:299 (tsan_buggy+0x1a06)
+    #10 _M_run /usr/include/c++/13/bits/std_thread.h:244 (tsan_buggy+0x1a06)
+    #11 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Thread T2 (tid=2716, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+
+  Thread T1 (tid=2715, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+
+SUMMARY: ThreadSanitizer: data race tests/../src/hashtable.hpp:295 in a4::BuggyCountHT::insert(unsigned long, a4::Value const&)
+==================
+ThreadSanitizer: reported 5 warnings
+exit=66

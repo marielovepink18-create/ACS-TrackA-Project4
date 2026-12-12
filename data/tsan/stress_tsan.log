@@ -1,0 +1,12 @@
+# 2026-12-12T00:23:19+00:00 Linux 6.18.44-fc-v1523 x86_64 g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 nproc=4
+stress: threads=4 iters/thread=20000 seeds=2
+coarse                     PASS
+striped(S=1)               PASS
+striped(S=16)              PASS
+striped(S=256)             PASS
+rw(S=64)                   PASS
+spin(S=64)                 PASS
+spin_packed(S=64)          PASS
+spin_global(S=64)          PASS
+RESULT: ALL PASSED
+exit=0
