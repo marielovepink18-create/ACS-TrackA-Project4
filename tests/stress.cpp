@@ -9,6 +9,7 @@
 //   T4 the deliberately broken BuggyCountHT must FAIL T3's invariant (proves the test can catch a race).
 // Usage: stress.exe [--threads 4] [--iters 200000] [--seeds 5]      exit code 0 = all passed
 #include <atomic>
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <functional>
@@ -175,12 +176,16 @@ static bool t3_hot(std::function<std::unique_ptr<HT>()> make, uint64_t seed, int
 template <class HT>
 static void suite(const char* name, std::function<std::unique_ptr<HT>()> make, int T, int iters, int seeds) {
     int before = g_fail;
+    auto t0 = std::chrono::steady_clock::now();
+    std::printf("%-26s ", name);
     for (int s = 1; s <= seeds; ++s) {
         t1_sequential<HT>(make, s, iters / 4);
         t2_disjoint<HT>(make, s, T, iters);
         t3_hot<HT>(make, s, T, iters, false);
+        std::printf(".");  // one dot per seed = progress
     }
-    std::printf("%-26s %s\n", name, g_fail == before ? "PASS" : "FAIL");
+    double sec = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+    std::printf(" %s (%.1f s)\n", g_fail == before ? "PASS" : "FAIL", sec);
 }
 
 int main(int argc, char** argv) {
