@@ -11,21 +11,31 @@ strategies, then stress-tested and benchmarked to relate performance to contenti
 | `spin` | lock striping with a 4-byte test-and-test-and-set spinlock, padded to 64 B per stripe |
 | `spin_packed` | same, but stripes packed (16 B each, 4 per cache line) -> false-sharing experiment |
 | `spin_global` | `spin` + one shared `std::atomic` size counter -> coherence hot-spot experiment |
+| `rw_warm` | `rw`, but every lock is used once by one thread before the run (works around a MinGW problem, REPORT 3.3) |
 
 API: `insert(key, value)`, `find(key, &value)`, `erase(key)`, `size()`. Invariants, lock ordering and memory-safety
 assumptions are documented at the top of [`src/hashtable.hpp`](src/hashtable.hpp) and in REPORT.md section 1.
 
 ## What I actually ran (my results)
 
-- **Machine:** `<<fill in from data/env/environment.txt: model, CPU, cores/threads, RAM, Windows build>>`
-- **Compiler:** CLion's bundled MinGW g++ `<<version from data/env/compiler.txt>>`, flags and link variant from `data/env/compiler.txt`.
-- **Profile:** 3 repetitions per point, 0.5 s measured per run, run order shuffled within each repetition.
+- **Machine:** HP Laptop 17z-cp000, AMD Athlon Gold 3150U (2 cores / 4 threads), about 10 GB RAM, Windows 11 Home 22631,
+  on AC power, HP Recommended power plan. Details in `data/env/environment.txt`.
+- **Compiler:** CLion 2026.2.3 bundled MinGW g++ 15.2.0. The fully static link failed with this toolchain, so
+  `build.ps1` used `-static-libgcc -static-libstdc++` (+ `libwinpthread-1.dll` copied into `build\`); see `data/env/compiler.txt`.
+- **Profile:** 3 repetitions per point, 0.5 s measured per run, run order shuffled within each repetition, 739 bench runs
+  + 45 false-sharing runs. Each run is killed after 60 s if it hangs (`data/raw/timeouts.txt`, 11 runs).
 - **Commands (PowerShell, in the repo folder):**
   ```powershell
-  <<paste the commands you actually ran>>
+  powershell -ExecutionPolicy Bypass -File scripts\build.ps1
+  powershell -ExecutionPolicy Bypass -File scripts\capture_env.ps1
+  .\build\stress.exe --iters 50000 --seeds 2
+  python scripts\run_experiments.py --stages all      # interrupted once, then resumed (it skips finished points)
+  python -X utf8 scripts\analyze_plots.py
   ```
-- **Race detection:** ThreadSanitizer is not available for MinGW on Windows. `<<say what you did: e.g. ran scripts/run_tsan.sh in WSL, or kept the Linux-container log in data/tsan/ and relied on the stronger stress tests>>`
-- **Environment:** `<<plugged in? power mode? apps closed? Defender on/off?>>`
+- **Stress test:** all variants passed (`data/env/stress_first_run_transcribed.txt`); the "rw, cold locks" suite added later
+  hangs on MinGW (see REPORT section 3.3).
+- **Race detection:** ThreadSanitizer is not available for MinGW. The TSan logs in `data/tsan/` come from a Linux run of the same code.
+- **Background:** Defender real-time protection off; Chrome, CLion and the Claude app were open during the runs.
 
 ## One-time setup (Windows)
 
@@ -66,6 +76,7 @@ One benchmark point by hand (prints one CSV row; `--header` prints the column na
 | `fs_table` | padded vs packed stripe locks inside the table | `07_false_sharing_table` |
 | `counter` | per-stripe size counts vs one global atomic counter | `08_global_counter` |
 | `pinning` | thread placement: separate cores first vs SMT siblings first vs OS default | `09_pinning` |
+| `rwinit` | reader-writer locks used cold vs warmed first (insert-only) | `10_rw_lock_init` |
 
 Workloads: `lookup` = 100% find (50% hit rate), `insert` = fill an empty table with N new keys,
 `erase_heavy` = 50% erase / 50% insert (table size stays near N), `mixed` = 70% find / 15% insert / 15% erase.

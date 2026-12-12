@@ -1,0 +1,4 @@
+impl,attempted,completed,timed_out,completed_with_lost_keys,mops_4thr_100k
+rw,12,6,6,2,3.421333333333333
+rw_warm,12,12,0,0,3.5578333333333334
+striped,12,10,2,0,11.715000000000002

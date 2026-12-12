@@ -1,0 +1,11 @@
+2026-12-11T23:02:06,--label rwinit --impl rw --workload insert --keys 10000 --threads 4 --stripes 256 --pin spread --rep 1 --seconds 0.5
+2026-12-11T23:03:22,--label rwinit --impl rw --workload insert --keys 100000 --threads 8 --stripes 256 --pin spread --rep 1 --seconds 0.5
+2026-12-11T23:06:24,--label rwinit --impl rw --workload insert --keys 10000 --threads 8 --stripes 256 --pin spread --rep 2 --seconds 0.5
+2026-12-11T23:07:24,--label rwinit --impl striped --workload insert --keys 10000 --threads 8 --stripes 256 --pin spread --rep 2 --seconds 0.5
+2026-12-11T23:08:30,--label rwinit --impl rw --workload insert --keys 100000 --threads 8 --stripes 256 --pin spread --rep 2 --seconds 0.5
+2026-12-11T23:11:45,--label rwinit --impl rw --workload insert --keys 10000 --threads 4 --stripes 256 --pin spread --rep 2 --seconds 0.5
+2026-12-11T23:12:52,--label scaling --impl striped --workload insert --keys 10000 --threads 8 --stripes 256 --pin spread --rep 2 --seconds 0.5
+2026-12-11T23:17:32,--label scaling --impl rw --workload insert --keys 100000 --threads 4 --stripes 256 --pin spread --rep 3 --seconds 0.5
+2026-12-11T23:19:31,--label rwinit --impl striped --workload insert --keys 10000 --threads 8 --stripes 256 --pin spread --rep 3 --seconds 0.5
+2026-12-11T23:20:46,--label scaling --impl coarse --workload insert --keys 100000 --threads 8 --stripes 256 --pin spread --rep 3 --seconds 0.5
+2026-12-11T23:25:43,--label rwinit --impl rw --workload insert --keys 10000 --threads 4 --stripes 256 --pin spread --rep 3 --seconds 0.5

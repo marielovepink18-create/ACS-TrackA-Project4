@@ -333,6 +333,58 @@ def main():
                                ["impl", "threads", "pin", "mops_mean", "mops_std", "p99_ns_mean"],
                                {"mops_mean": "{:.2f}", "mops_std": "{:.2f}", "p99_ns_mean": "{:.0f}"}))
 
+    # ---------------- correctness / timeouts / rw lock initialisation ----------------
+    tpath = os.path.join(a.raw_dir, "timeouts.txt")
+    to = []
+    if os.path.exists(tpath):
+        for line in open(tpath):
+            parts = line.strip().split(",", 1)
+            if len(parts) == 2:
+                tok = parts[1].split()
+                kv = {tok[i][2:]: tok[i + 1] for i in range(0, len(tok) - 1, 2)}
+                to.append(kv)
+    T = pd.DataFrame(to)
+    corr = b.groupby(["impl", "workload"]).agg(runs=("errors", "size"), runs_with_errors=("errors", lambda x: int((x > 0).sum())),
+                                              error_count=("errors", "sum")).reset_index()
+    if len(T):
+        tc = T.groupby(["impl", "workload"]).size().rename("timeouts").reset_index()
+        corr = corr.merge(tc, on=["impl", "workload"], how="outer").fillna(0)
+    else:
+        corr["timeouts"] = 0
+    corr.to_csv(os.path.join(proc, "correctness.csv"), index=False)
+    tables.append("\n## Correctness checks inside every benchmark run, and runs killed after 60 s (timeouts.txt)\n\n" +
+                  md_table(corr.sort_values(["impl", "workload"]),
+                           ["impl", "workload", "runs", "runs_with_errors", "error_count", "timeouts"],
+                           {"runs": "{:.0f}", "runs_with_errors": "{:.0f}", "error_count": "{:.0f}", "timeouts": "{:.0f}"}))
+    rwb = b[b.label == "rwinit"]
+    if len(rwb):
+        rows = []
+        for impl in ["rw", "rw_warm", "striped"]:
+            d = rwb[rwb.impl == impl]
+            nt = int((T.get("label", pd.Series(dtype=str)) == "rwinit").mul(T.get("impl", pd.Series(dtype=str)) == impl).sum()) if len(T) else 0
+            rows.append(dict(impl=impl, attempted=len(d) + nt, completed=len(d), timed_out=nt,
+                             completed_with_lost_keys=int((d.errors > 0).sum()),
+                             mops_4thr_100k=d[(d.threads == 4) & (d["keys"] == 100000)].mops.mean()))
+        RW = pd.DataFrame(rows)
+        RW.to_csv(os.path.join(proc, "rwinit.csv"), index=False)
+        tables.append("\n## Reader-writer lock initialisation (insert-only, fresh table every round; 4 and 8 threads; 10k and 100k keys)\n\n" +
+                      md_table(RW, ["impl", "attempted", "completed", "timed_out", "completed_with_lost_keys", "mops_4thr_100k"],
+                               {"mops_4thr_100k": "{:.2f}"}))
+        fig, ax = plt.subplots(figsize=(6.5, 4))
+        x = np.arange(len(RW))
+        ok = RW.completed - RW.completed_with_lost_keys
+        ax.bar(x, ok, color="#2ca02c", label="completed, correct")
+        ax.bar(x, RW.completed_with_lost_keys, bottom=ok, color="#ff7f0e", label="completed, keys lost")
+        ax.bar(x, RW.timed_out, bottom=RW.completed, color="#d62728", label="hung (killed after 60 s)")
+        ax.set_xticks(x)
+        ax.set_xticklabels(["rw (cold locks)", "rw_warm (locks used once first)", "striped std::mutex"], fontsize=8)
+        ax.set_ylabel("runs")
+        ax.set_title("std::shared_mutex on MinGW: cold vs warmed locks (insert-only)", fontsize=10)
+        ax.legend(fontsize=8)
+        fig.tight_layout()
+        fig.savefig(os.path.join(pdir, "10_rw_lock_init.png"), dpi=130)
+        plt.close(fig)
+
     with open(os.path.join(proc, "tables.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(tables) + "\n")
     print(f"wrote {proc} and {pdir}")

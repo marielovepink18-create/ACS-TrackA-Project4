@@ -1,0 +1,154 @@
+﻿Captured: 2026-12-11T22:21:43
+
+===== Computer =====
+
+
+Manufacturer        : HP
+Model               : HP Laptop 17z-cp000
+TotalPhysicalMemory : 10607218688
+NumberOfProcessors  : 1
+
+
+
+
+
+===== CPU =====
+
+
+Name                      : AMD Athlon Gold 3150U with Radeon Graphics     
+NumberOfCores             : 2
+NumberOfLogicalProcessors : 4
+MaxClockSpeed             : 2400
+CurrentClockSpeed         : 2400
+L2CacheSize               : 1024
+L3CacheSize               : 4096
+
+
+
+
+
+===== CPU caches (KB) =====
+
+Purpose    Level InstalledSize Associativity
+-------    ----- ------------- -------------
+L1 - Cache     3           192             7
+L2 - Cache     4          1024             7
+L3 - Cache     5          4096             8
+
+
+
+
+===== Logical processor -> physical core (SMT siblings share a core) =====
+core 0: logical CPUs 0,1
+core 1: logical CPUs 2,3
+
+
+===== Memory modules =====
+
+  Capacity Speed ConfiguredClockSpeed
+  -------- ----- --------------------
+4294967296  3200                 2400
+8589934592  3200                 2400
+
+
+
+
+===== OS =====
+
+
+Caption            : Microsoft Windows 11 Home
+Version            : 10.0.22631
+BuildNumber        : 22631
+OSArchitecture     : 64-bit
+FreePhysicalMemory : 1437736
+
+
+
+
+
+===== Power plan =====
+Power Scheme GUID: 48684d4a-8524-4093-8a63-ea7132b79c1c  (HP Recommended)
+
+
+===== Power source (battery status 2 = on AC) =====
+
+
+Name                     : Primary
+BatteryStatus            : 2
+EstimatedChargeRemaining : 100
+
+
+
+
+
+===== CPU performance now (% of base clock; >100 = boosting) =====
+
+     CookedValue
+     -----------
+107.269558654522
+93.2144000371135
+128.226522143766
+
+
+
+
+===== CPU load now (%) =====
+
+       CookedValue
+       -----------
+  5.93521073387721
+0.0820601694909384
+  1.55349002052851
+
+
+
+
+===== Top processes by CPU =====
+
+Name                 CPU WorkingSet
+----                 --- ----------
+chrome        583.671875  766201856
+chrome        248.703125  309686272
+claude        237.578125  520785920
+chrome           193.125  585957376
+clion64       141.921875 1047097344
+chrome          140.3125   91242496
+explorer      131.453125  255623168
+perfmon        92.765625  105033728
+chrome          92.28125  383012864
+claude            76.625  174997504
+chrome         56.515625   60080128
+Rider.Backend  31.921875  341053440
+
+
+
+
+===== Defender real-time protection =====
+
+
+RealTimeProtectionEnabled : False
+
+
+
+
+
+===== Free disk space =====
+
+DriveLetter FileSystem         Size SizeRemaining
+----------- ----------         ---- -------------
+          C NTFS       126704676864    5734064128
+
+
+
+
+===== Compiler =====
+g++ path: C:\Program Files\JetBrains\CLion 2026.2.3\bin\mingw\bin\g++.exe
+compiler: g++.exe (GCC) 15.2.0
+link variant: static-libstdc++
+flags: -O2 -std=c++17 -pthread -Wall -static-libgcc -static-libstdc++
+
+
+===== Python =====
+Python 3.12.10
+pandas 3.1.0 numpy 2.5.4 matplotlib 3.11.2
+

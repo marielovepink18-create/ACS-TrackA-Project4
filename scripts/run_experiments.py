@@ -80,7 +80,9 @@ def fs_points(a):
 
 
 def key_bench(d):
-    return (d["label"], d["impl"], d["workload"], str(d["keys"]), str(d["threads"]), str(d["stripes"]), d["pin"], str(d["rep"]))
+    # bench.exe reports stripes=1 for coarse, so normalise here (otherwise coarse points are re-run on every resume)
+    stripes = "1" if d["impl"] == "coarse" else str(d["stripes"])
+    return (d["label"], d["impl"], d["workload"], str(d["keys"]), str(d["threads"]), stripes, d["pin"], str(d["rep"]))
 
 
 def key_fs(d):
