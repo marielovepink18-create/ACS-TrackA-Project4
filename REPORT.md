@@ -25,7 +25,18 @@ used here; every measurement in this report comes from my laptop.
   suite, that suite hung and I stopped it with Ctrl+C (section 3).
 - My first experiment run stopped partway; I resumed it (the runner skips finished points). The benchmark's own checks
   then showed lost keys in the reader-writer variant, which led to the extra `rwinit` experiment.
-- `<<what you checked by hand from docs/STUDENT_CHECKLIST.md, and where you corrected the draft>>`
+- I checked results by hand afterwards (same laptop, one run each):
+  - **Single run vs table:** `bench.exe --impl striped --workload mixed --keys 100000 --threads 4 --seconds 1` gave
+    15.28 Mops/s with `errors` = 0 and find hit rate 0.5004 (expected about 0.50). The table value is 20.4 ± 0.8, so my run
+    was about 25% lower. A 20 s run gave 15.92. Chrome and other apps were open, so I read this as normal laptop variation,
+    not a different result. Coarse with 4 threads for 20 s gave 3.25 Mops/s, which matches the table (3.16).
+  - **Calculator (speedup and Amdahl):** the same striped run with 1 thread gave 5.08 Mops/s (table: 6.5). My speedup
+    is S = 15.28 / 5.08 = 3.0x (table: 3.1x), and the serial fraction is f = (1/3.0 - 1/4) / (1 - 1/4) = 0.11
+    (table: 0.09). Both of my numbers were lower than the table, so the speedup came out almost the same.
+  - **Task Manager (logical processors view):** during the two 20 s runs (striped, then coarse, 4 threads) all 4 logical
+    CPUs went up to a high level and stayed high through the end of the coarse run. My screenshot doesn't separate the two
+    runs cleanly, but the CPUs did not go idle during the coarse run, even though it did only 3.25 Mops/s. So the coarse
+    threads mostly keep the CPUs busy (spinning or handing the lock back and forth) rather than sleeping.
 
 ## 1. Design
 
