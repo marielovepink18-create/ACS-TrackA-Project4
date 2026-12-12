@@ -184,6 +184,7 @@ static void suite(const char* name, std::function<std::unique_ptr<HT>()> make, i
 }
 
 int main(int argc, char** argv) {
+    std::setvbuf(stdout, nullptr, _IONBF, 0);  // show progress immediately, even when piped (Tee-Object)
     int T = 4, iters = 200000, seeds = 5;
     for (int i = 1; i + 1 < argc; i += 2) {
         std::string a = argv[i];
